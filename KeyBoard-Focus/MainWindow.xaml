@@ -1,0 +1,33 @@
+﻿<Window
+    x:Class="KeyBoard_Focus.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:KeyBoard_Focus"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="MainWindow"
+    Width="800"
+    Height="450"
+    Background="AliceBlue"
+    mc:Ignorable="d">
+    <Grid x:Name="Grid" HorizontalAlignment="Center" VerticalAlignment="Center">
+        <StackPanel x:Name="StackPanel" Margin="5">
+            <Button
+                Click="Button_Click"
+                x:Name="Button"
+                Width="100"
+                Margin="10"
+                Content="Hello" />
+            <TextBox
+                x:Name="TextBox"
+                KeyDown="TextBox_KeyDown"
+                KeyUp="TextBox_KeyUp"
+                PreviewKeyDown="TextBox_PreviewKeyDown"
+                PreviewKeyUp="TextBox_PreviewKeyUp"
+                PreviewTextInput="TextBox_PreviewTextInput"
+                TextInput="TextBox_TextInput"
+                Width="100"
+                Margin="10" />
+        </StackPanel>
+    </Grid>
+</Window>

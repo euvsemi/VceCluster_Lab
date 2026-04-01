@@ -1,0 +1,22 @@
+﻿<Window x:Class="SciChartLab.DoubleXYView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:sci="http://schemas.abtsoftware.co.uk/scichart"
+        xmlns:local="clr-namespace:SciChartLab"
+        mc:Ignorable="d"
+        Title="DoubleXYView" Height="450" Width="800">
+    <Grid>
+        <sci:SciChartSurface>
+            <sci:SciChartSurface.XAxis>
+                <sci:NumericAxis>
+                </sci:NumericAxis>
+            </sci:SciChartSurface.XAxis>
+            <sci:SciChartSurface.YAxis>
+                <sci:NumericAxis>
+                </sci:NumericAxis>
+            </sci:SciChartSurface.YAxis>
+        </sci:SciChartSurface>
+    </Grid>
+</Window>

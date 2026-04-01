@@ -1,0 +1,63 @@
+﻿<Window Title="MainWindow"
+        x:Class="SciChartLab.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:local="clr-namespace:SciChartLab"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:sci="http://schemas.abtsoftware.co.uk/scichart"
+        Width="800"
+        Height="450"
+        d:DataContext="{d:DesignInstance local:MainViewModel}"
+        mc:Ignorable="d">
+    <Grid>
+        <sci:SciChartSurface>
+            <sci:SciChartSurface.RenderableSeries>
+                <sci:FastLineRenderableSeries DataSeries="{Binding DataSeries}"
+                                              Stroke="Red"
+                                              StrokeThickness="5" />
+            </sci:SciChartSurface.RenderableSeries>
+            <sci:SciChartSurface.XAxis>
+                <sci:DateTimeAxis AutoRange="Always"
+                                  SubDayTextFormatting="yyyy-MM-dd HH:mm:ss"
+                                  TextFormatting="yyyy-MM-dd HH:mm"
+                                  VisibleRange="{Binding XVisibleRange}" GrowBy="0.1,0.1"/>
+            </sci:SciChartSurface.XAxis>
+            <sci:SciChartSurface.YAxis>
+                <sci:NumericAxis AutoRange="Always" VisibleRange="{Binding YVisibleRange}"/>
+            </sci:SciChartSurface.YAxis>
+            <sci:SciChartSurface.ChartModifier>
+                <sci:ModifierGroup>
+                    <sci:MouseWheelZoomModifier ActionType="Zoom"
+                                                IsEnabled="True"
+                                                XyDirection="XYDirection" />
+                    <!--<sci:CursorModifier IsEnabled="True"
+                                        ShowAxisLabels="True"
+                                        ShowTooltip="False"
+                                        ShowTooltipOn="MouseOver"
+                                        SourceMode="AllSeries" />
+                    <sci:LegendModifier GetLegendDataFor="AllSeries" ShowLegend="True" />
+                    <sci:RolloverModifier DrawVerticalLine="False"
+                                          FontFamily="Arial,SimSun"
+                                          FontSize="9"
+                                          IsEnabled="True"
+                                          ShowAxisLabels="False"
+                                          SnapsToDevicePixels="False"
+                                          UseInterpolation="False" />
+                    <sci:ZoomExtentsModifier ExecuteOn="MouseDoubleClick" XyDirection="XYDirection" />
+                    <sci:RubberBandXyZoomModifier ExecuteOn="MouseLeftButton"
+                                                  IsAnimated="True"
+                                                  IsEnabled="True"
+                                                  IsXAxisOnly="False"
+                                                  ReceiveHandledEvents="True"
+                                                  ZoomExtentsY="True" />
+                    <sci:ZoomPanModifier ClipModeX="None"
+                                         ExecuteOn="MouseRightButton"
+                                         IsEnabled="True"
+                                         XyDirection="XYDirection"
+                                         ZoomExtentsY="False" />-->
+                </sci:ModifierGroup>
+            </sci:SciChartSurface.ChartModifier>
+        </sci:SciChartSurface>
+    </Grid>
+</Window>

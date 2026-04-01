@@ -1,0 +1,38 @@
+﻿<Window x:Class="ContentPresenterLab.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ContentPresenterLab"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <!--<Window.Resources>
+        <local:Converter x:Key="Converter"></local:Converter>
+    </Window.Resources>-->
+    <!--<Grid >
+        <Button Tag="Hello" ContentStringFormat="good{0}!" Content="阿根廷" Width="500">
+            <Button.ContentTemplate>
+                <DataTemplate>
+                    <TextBlock Background="Orange"  Text="{Binding  }"></TextBlock>
+                </DataTemplate>
+            </Button.ContentTemplate>
+            <Button.Template>
+                <ControlTemplate TargetType="Button">
+                    <Border BorderBrush="Red" BorderThickness="2" DataContext="{TemplateBinding Content}">
+                        --><!-- Content 决定Presenter显示哪些控件Text="{TemplateBinding Content 这个数据源是ContentPresenter，没什么意义。建议采用默认数据源。或者用RelativeSource指定成可视化树上的某个控件，ContentPresenter周围,，--><!--
+                        <ContentPresenter ContentTemplate="{TemplateBinding ContentTemplate}" DataContext="1" ContentSource="Width"  Content="{TemplateBinding  Tag}" ContentStringFormat="{TemplateBinding ContentStringFormat}">
+                            --><!--<ContentPresenter.Content>
+                                <ComboBox Width="100" Height="30">
+                                    <ComboBoxItem>A</ComboBoxItem>
+                                    <ComboBoxItem>B</ComboBoxItem>
+                                    <ComboBoxItem>C</ComboBoxItem>
+                                </ComboBox>
+                            </ContentPresenter.Content>--><!--
+                        </ContentPresenter>
+                        --><!--ContentTemplate="{TemplateBinding ContentTemplate}" 决定嵌入哪些控件。 默认数据源由ContentSource指定是哪个属性。--><!--
+                    </Border>
+                </ControlTemplate>
+            </Button.Template>
+        </Button>
+    </Grid>-->
+</Window>

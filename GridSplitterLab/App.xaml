@@ -1,0 +1,27 @@
+﻿<Application x:Class="GridSplitterLab.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:GridSplitterLab"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <Style x:Key="VerticalGridSplitterStyle" TargetType="{x:Type GridSplitter}">
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Cursor" Value="Arrow"></Setter>
+                </Trigger>
+            </Style.Triggers>
+            <Setter Property="Background"
+                    Value="{DynamicResource {x:Static SystemColors.ControlBrushKey}}"/>
+            <!--<Setter Property="PreviewStyle" Value="{StaticResource GridSplitterPreviewStyle}"/>-->
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type GridSplitter}">
+                        <Border Padding="3" BorderBrush="Orange" BorderThickness="5">
+                            <Button Background="Red" IsHitTestVisible="True" Margin="2"  MouseDown="UIElement_OnMouseDown" Click="ButtonBase_OnClick" MouseMove="UIElement_OnMouseMove" PreviewMouseMove="UIElement_OnPreviewMouseMove"></Button>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Application.Resources>
+</Application>

@@ -1,0 +1,117 @@
+<UserControl
+    x:Class="MECF.Framework.UI.Client.IndustrialControl.PipeLineCross"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:MECF.Framework.UI.Client.IndustrialControl"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    d:DesignHeight="200"
+    d:DesignWidth="300"
+    mc:Ignorable="d">
+    <UserControl.Resources>
+        <local:VisibilityConverter x:Key="visibilityConverter" />
+    </UserControl.Resources>
+    <Canvas x:Name="canvas1">
+        <Rectangle
+            Width="{Binding ElementName=canvas1, Path=ActualWidth}"
+            Height="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:PipeLineCross}}, Path=PipeWidth}"
+            Stretch="Fill">
+            <Rectangle.Fill>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                    <GradientStop Offset="0" Color="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:PipeLineCross}}, Path=EdgeColor}" />
+                    <GradientStop Offset="0.5" Color="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:PipeLineCross}}, Path=CenterColor}" />
+                    <GradientStop Offset="1" Color="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:PipeLineCross}}, Path=EdgeColor}" />
+                </LinearGradientBrush>
+            </Rectangle.Fill>
+        </Rectangle>
+        <Polygon x:Name="polygon1" Points="130,40 150,20 170,40 170,200 130,200 130, 40">
+            <Polygon.Fill>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                    <GradientStop Offset="0" Color="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:PipeLineCross}}, Path=EdgeColor}" />
+                    <GradientStop Offset="0.5" Color="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:PipeLineCross}}, Path=CenterColor}" />
+                    <GradientStop Offset="1" Color="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:PipeLineCross}}, Path=EdgeColor}" />
+                </LinearGradientBrush>
+            </Polygon.Fill>
+        </Polygon>
+
+        <Polygon x:Name="polygon2" Points="130,0 150,20 170,0 170,-200 130,-200 130, -40">
+            <Polygon.Fill>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                    <GradientStop Offset="0" Color="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:PipeLineCross}}, Path=EdgeColor}" />
+                    <GradientStop Offset="0.5" Color="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:PipeLineCross}}, Path=CenterColor}" />
+                    <GradientStop Offset="1" Color="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:PipeLineCross}}, Path=EdgeColor}" />
+                </LinearGradientBrush>
+            </Polygon.Fill>
+        </Polygon>
+
+        <Path
+            x:Name="path1"
+            StrokeDashArray="5,5"
+            StrokeDashOffset="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:PipeLineCross}}, Path=LineOffect1}"
+            StrokeThickness="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:PipeLineCross}}, Path=PipeLineWidth}"
+            Visibility="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:PipeLineCross}}, Path=PipeLineActive1, Converter={StaticResource visibilityConverter}}">
+
+            <Path.Stroke>
+                <SolidColorBrush Color="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:PipeLineCross}}, Path=ActiveLineCenterColor}" />
+            </Path.Stroke>
+        </Path>
+        <Path
+            x:Name="path2"
+            StrokeDashArray="5,5"
+            StrokeDashOffset="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:PipeLineCross}}, Path=LineOffect2}"
+            StrokeThickness="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:PipeLineCross}}, Path=PipeLineWidth}"
+            Visibility="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:PipeLineCross}}, Path=PipeLineActive2, Converter={StaticResource visibilityConverter}}">
+
+            <Path.Stroke>
+                <SolidColorBrush Color="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:PipeLineCross}}, Path=ActiveLineCenterColor}" />
+            </Path.Stroke>
+        </Path>
+        <Path
+            x:Name="path3"
+            StrokeDashArray="5,5"
+            StrokeDashOffset="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:PipeLineCross}}, Path=LineOffect3}"
+            StrokeThickness="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:PipeLineCross}}, Path=PipeLineWidth}"
+            Visibility="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:PipeLineCross}}, Path=PipeLineActive3, Converter={StaticResource visibilityConverter}}">
+
+            <Path.Stroke>
+                <SolidColorBrush Color="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:PipeLineCross}}, Path=ActiveLineCenterColor}" />
+            </Path.Stroke>
+        </Path>
+
+        <Path
+            x:Name="path4"
+            StrokeDashArray="5,5"
+            StrokeDashOffset="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:PipeLineCross}}, Path=LineOffect4}"
+            StrokeThickness="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:PipeLineCross}}, Path=PipeLineWidth}"
+            Visibility="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:PipeLineCross}}, Path=PipeLineActive1, Converter={StaticResource visibilityConverter}}">
+
+            <Path.Stroke>
+                <SolidColorBrush Color="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:PipeLineCross}}, Path=ActiveLineCenterColor}" />
+            </Path.Stroke>
+        </Path>
+        <Path
+            x:Name="path5"
+            StrokeDashArray="5,5"
+            StrokeDashOffset="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:PipeLineCross}}, Path=LineOffect5}"
+            StrokeThickness="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:PipeLineCross}}, Path=PipeLineWidth}"
+            Visibility="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:PipeLineCross}}, Path=PipeLineActive1, Converter={StaticResource visibilityConverter}}">
+
+            <Path.Stroke>
+                <SolidColorBrush Color="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:PipeLineCross}}, Path=ActiveLineCenterColor}" />
+            </Path.Stroke>
+        </Path>
+
+        <Path
+            x:Name="path6"
+            StrokeDashArray="5,5"
+            StrokeDashOffset="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:PipeLineCross}}, Path=LineOffect6}"
+            StrokeThickness="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:PipeLineCross}}, Path=PipeLineWidth}"
+            Visibility="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:PipeLineCross}}, Path=PipeLineActive1, Converter={StaticResource visibilityConverter}}">
+
+            <Path.Stroke>
+                <SolidColorBrush Color="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:PipeLineCross}}, Path=ActiveLineCenterColor}" />
+            </Path.Stroke>
+        </Path>
+
+    </Canvas>
+</UserControl>

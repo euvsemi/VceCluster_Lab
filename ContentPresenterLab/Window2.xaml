@@ -1,0 +1,59 @@
+﻿<Window
+    x:Class="ContentPresenterLab.Window2"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:ContentPresenterLab"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib"
+    Title="Window2"
+    Width="800"
+    Height="450"
+    mc:Ignorable="d">
+    <Grid>
+        <Button
+            Width="500"
+            Height="300"
+            ContentStringFormat="Hello">
+            <Button.Tag>
+                <local:Employee Name="Bruce" Age="31" />
+            </Button.Tag>
+            <Button.ContentTemplate>
+                <DataTemplate>
+                    <StackPanel Orientation="Vertical">
+                        <TextBlock Margin="2" Text="{Binding}" />
+                        <TextBlock Margin="2" Text="{Binding Path=Name}" />
+                        <TextBlock Margin="2" Text="{Binding Path=Tag.Name, RelativeSource={RelativeSource AncestorType=Button}}" />
+                        <TextBlock
+                            Margin="2"
+                            Foreground="{Binding RelativeSource={RelativeSource AncestorType=Border}, Path=BorderBrush}"
+                            Text="ControlTemplate内部控件Border作为数据源" />
+                        <TextBlock
+                            Margin="2"
+                            Background="{Binding RelativeSource={RelativeSource AncestorType=Button}, Path=Foreground}"
+                            Text="TemplatedControl作为数据源" />
+                        <TextBlock Margin="2" Text="{Binding RelativeSource={RelativeSource AncestorType=Window}, Path=Title}" />
+                        <TextBlock Margin="2" Text="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}}" />
+                        <TextBlock Margin="2" Text="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ContentStringFormat}" />
+                        <TextBlock Margin="2" Text="{TemplateBinding ContentStringFormat}" />
+                    </StackPanel>
+                </DataTemplate>
+            </Button.ContentTemplate>
+            <Button.Template>
+                <ControlTemplate TargetType="Button">
+                    <Grid>
+                        <Border BorderBrush="Orange" BorderThickness="2">
+                            <ContentPresenter
+                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                Content="{TemplateBinding Tag}"
+                                ContentStringFormat="{TemplateBinding ContentStringFormat}"
+                                ContentTemplate="{TemplateBinding ContentTemplate}"
+                                DataContext="{x:Null}" />
+                        </Border>
+                    </Grid>
+                </ControlTemplate>
+            </Button.Template>
+        </Button>
+    </Grid>
+</Window>

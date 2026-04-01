@@ -1,0 +1,13 @@
+﻿<Window x:Class="PipeLab.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:PipeLab" xmlns:in="clr-namespace:MECF.Framework.UI.Client.IndustrialControl"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="1250" Width="800">
+    <StackPanel>
+        <in:PipeLineCross Height="100" Width="400" Margin="100" MoveSpeed_H="1" MoveSpeed_V="1" MoveSpeed_LD="1" ></in:PipeLineCross>
+        <in:PipeLine Height="100" Width="400" Margin="100"  ></in:PipeLine>
+    </StackPanel>
+</Window>
